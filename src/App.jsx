@@ -5,22 +5,22 @@ import { useState } from 'react'
 function App() {
 const [amount, setAmount] = useState(0)
 const [convertedAmount, setConvertedAmount] = useState(0)
-const [from, setFrom] = useState("pkr")
-const [to, setTo] = useState("usd")
+const [selectCurrencyFrom, setSelectCurrencyFrom] = useState("pkr")
+const [selectCurrencyTo, setSelectCurrencyTo] = useState("usd")
 
-const currencyInfo = useCurrencyInfo(from)
+const currencyInfo = useCurrencyInfo(selectCurrencyFrom)
 const options =Object.keys(currencyInfo)
 // console.log(options);
 
 const swap = ()=>{
-  setFrom(to)
-  setTo(from)
+  setSelectCurrencyFrom(selectCurrencyTo)
+  setSelectCurrencyTo(selectCurrencyFrom)
   setConvertedAmount(amount)
   setAmount(convertedAmount)
 }
 
 const convert =()=>{
-  setConvertedAmount(amount*currencyInfo[to])
+  setConvertedAmount(amount*currencyInfo[selectCurrencyTo])
 }
   return (
 <>
@@ -44,8 +44,8 @@ const convert =()=>{
                             label="From"
                             amount={amount}
                             currencyOptions={options}
-                            onCurrencyChange={(currency) => setFrom(currency)}
-                            selectCurrency={from}
+                            onCurrencyChange={(currency) => setSelectCurrencyFrom(currency)}
+                            selectCurrency={selectCurrencyFrom}
                             onAmountChange={(amount) => setAmount(amount)}
                         />
                     </div>
@@ -63,13 +63,13 @@ const convert =()=>{
                             label="To"
                             amount={convertedAmount}
                             currencyOptions={options}
-                            onCurrencyChange={(currency) => setTo(currency)}
-                            selectCurrency={to}
+                            onCurrencyChange={(currency) => setSelectCurrencyTo(currency)}
+                            selectCurrency={selectCurrencyTo}
                             amountDisable
                         />
                     </div>
                     <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">
-                        Convert {from.toUpperCase()} to {to.toUpperCase()}
+                        Convert {selectCurrencyFrom.toUpperCase()} to {selectCurrencyTo.toUpperCase()}
                     </button>
                 </form>
             </div>
